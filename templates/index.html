@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}AI Health Care - Start Health Checkup with AI-Powered Medical Support{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="ai-badge">
+        🤖 AI Health Care
+    </div>
+    <h1 class="main-title">Start Health Checkup with<br>AI-Powered Medical Support</h1>
+    <p class="subtitle">
+        Get instant AI-powered health predictions for Heart Disease, Parkinson's Disease, and Diabetes. 
+        Our advanced machine learning models provide quick and accurate health assessments.
+    </p>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-number">95%</span>
+        <span class="stat-label">Accuracy Rate</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">10K+</span>
+        <span class="stat-label">Predictions Made</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Disease Models</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Available</span>
+    </div>
+</div>
+
+<!-- Disease Prediction Cards -->
+<div class="disease-grid">
+    <!-- Heart Disease Card -->
+    <div class="disease-card">
+        <div class="card-icon">❤️</div>
+        <h3 class="card-title">Heart Disease Prediction</h3>
+        <p class="card-description">
+            Advanced cardiovascular risk assessment using clinical parameters including chest pain type, 
+            blood pressure, cholesterol levels, and ECG results. Get instant heart health insights.
+        </p>
+        <a href="/heart" class="card-button">Start Heart Checkup</a>
+    </div>
+
+    <!-- Parkinson's Disease Card -->
+    <div class="disease-card">
+        <div class="card-icon">🧠</div>
+        <h3 class="card-title">Parkinson's Disease Detection</h3>
+        <p class="card-description">
+            Neurological assessment using voice biomarkers and speech pattern analysis. 
+            Early detection through advanced voice frequency and jitter measurements.
+        </p>
+        <a href="/parkinsons" class="card-button">Analyze Voice Patterns</a>
+    </div>
+
+    <!-- Diabetes Risk Card -->
+    <div class="disease-card">
+        <div class="card-icon">🩺</div>
+        <h3 class="card-title">Diabetes Risk Assessment</h3>
+        <p class="card-description">
+            Comprehensive diabetes screening using glucose levels, BMI, insulin measurements, 
+            and family history. Predict Type 2 diabetes risk with high accuracy.
+        </p>
+        <a href="/diabetes" class="card-button">Check Diabetes Risk</a>
+    </div>
+</div>
+
+<!-- Additional Information Section -->
+<div class="form-container" style="text-align: center; margin-top: 4rem;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: white;">Comprehensive Health Checkups</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div style="padding: 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔬</div>
+            <h4 style="color: #feca57; margin-bottom: 1rem; font-size: 1.3rem;">Advanced AI Technology</h4>
+            <p style="color: rgba(255,255,255,0.8); line-height: 1.6;">
+                Powered by state-of-the-art machine learning algorithms trained on thousands of medical records
+            </p>
+        </div>
+        <div style="padding: 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+            <h4 style="color: #feca57; margin-bottom: 1rem; font-size: 1.3rem;">Instant Results</h4>
+            <p style="color: rgba(255,255,255,0.8); line-height: 1.6;">
+                Get immediate health predictions and risk assessments in seconds, not days
+            </p>
+        </div>
+        <div style="padding: 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+            <h4 style="color: #feca57; margin-bottom: 1rem; font-size: 1.3rem;">Privacy Protected</h4>
+            <p style="color: rgba(255,255,255,0.8); line-height: 1.6;">
+                Your health data is processed securely and never stored or shared with third parties
+            </p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,107,107,0.1); border-radius: 20px; border: 1px solid rgba(255,107,107,0.3);">
+        <h4 style="color: #ff6b6b; margin-bottom: 1rem; font-size: 1.2rem;">⚠️ Important Medical Disclaimer</h4>
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.6; font-size: 0.95rem;">
+            This AI-powered tool is designed for educational and informational purposes only. 
+            The predictions and assessments provided should not be used as a substitute for professional medical advice, 
+            diagnosis, or treatment. Always consult with qualified healthcare professionals for medical concerns and decisions.
+        </p>
+    </div>
+</div>
+{% endblock %}

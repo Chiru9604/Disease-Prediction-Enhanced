@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Diabetes Risk Assessment - AI Health Care{% endblock %}
+
+{% block content %}
+<a href="/" class="back-btn">← Back to Home</a>
+
+<div class="form-container">
+    <div class="form-header">
+        <div class="form-icon">🩺</div>
+        <h1 class="form-title">Diabetes Risk Assessment</h1>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2rem;">
+            Enter your health parameters for comprehensive diabetes risk evaluation
+        </p>
+    </div>
+
+    <form id="diabetesForm" onsubmit="event.preventDefault(); predictDisease('diabetes');">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" for="pregnancies">Number of Pregnancies</label>
+                <input type="number" id="pregnancies" name="pregnancies" class="form-input" required min="0" max="20" placeholder="e.g., 2">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Enter 0 if male or never pregnant</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="glucose">Plasma Glucose Concentration (mg/dL)</label>
+                <input type="number" id="glucose" name="glucose" class="form-input" required min="0" max="300" placeholder="e.g., 120">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">2-hour oral glucose tolerance test</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="bp">Diastolic Blood Pressure (mmHg)</label>
+                <input type="number" id="bp" name="bp" class="form-input" required min="40" max="140" placeholder="e.g., 80">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Lower number in blood pressure reading</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="skinthickness">Triceps Skin Fold Thickness (mm)</label>
+                <input type="number" id="skinthickness" name="skinthickness" class="form-input" required min="0" max="100" placeholder="e.g., 20">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Measured at triceps area</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="insulin">2-Hour Serum Insulin (mu U/ml)</label>
+                <input type="number" id="insulin" name="insulin" class="form-input" required min="0" max="900" placeholder="e.g., 79">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Insulin level after glucose test</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="bmi">Body Mass Index (BMI)</label>
+                <input type="number" id="bmi" name="bmi" class="form-input" required min="10" max="70" step="0.1" placeholder="e.g., 25.3">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Weight (kg) / Height (m)²</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="dpf">Diabetes Pedigree Function</label>
+                <input type="number" id="dpf" name="dpf" class="form-input" required min="0" max="3" step="0.001" placeholder="e.g., 0.627">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Family history genetic score</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="age">Age (years)</label>
+                <input type="number" id="age" name="age" class="form-input" required min="1" max="120" placeholder="e.g., 45">
+                <small style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Current age in years</small>
+            </div>
+        </div>
+
+        <button type="submit" class="predict-btn">Assess Diabetes Risk</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<div style="margin-top: 3rem; text-align: center;">
+    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; backdrop-filter: blur(20px);">
+        <h3 style="color: #feca57; margin-bottom: 1rem;">Understanding Diabetes Risk Factors</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🩸 Blood Tests</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Glucose and insulin levels from laboratory tests</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">📏 Physical Measures</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">BMI, blood pressure, and skin fold measurements</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🧬 Genetic Factors</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Family history and age-related risk factors</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(52,152,219,0.1); border-radius: 15px; border: 1px solid rgba(52,152,219,0.3);">
+            <h4 style="color: #3498db; margin-bottom: 1rem;">📋 BMI Reference Guide</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; font-size: 0.9rem;">
+                <div style="color: rgba(255,255,255,0.9);">
+                    <strong>Underweight:</strong> < 18.5
+                </div>
+                <div style="color: rgba(255,255,255,0.9);">
+                    <strong>Normal:</strong> 18.5 - 24.9
+                </div>
+                <div style="color: rgba(255,255,255,0.9);">
+                    <strong>Overweight:</strong> 25 - 29.9
+                </div>
+                <div style="color: rgba(255,255,255,0.9);">
+                    <strong>Obese:</strong> ≥ 30
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(231,76,60,0.1); border-radius: 15px; border: 1px solid rgba(231,76,60,0.3);">
+            <p style="color: rgba(255,255,255,0.9); font-size: 0.95rem;">
+                <strong>⚠️ Important:</strong> This assessment is based on the Pima Indian Diabetes Database. 
+                Results may vary for different populations. Always consult healthcare professionals for accurate diagnosis and treatment.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

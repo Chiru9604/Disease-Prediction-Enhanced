@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Parkinson's Disease Detection - AI Health Care{% endblock %}
+
+{% block content %}
+<a href="/" class="back-btn">← Back to Home</a>
+
+<div class="form-container">
+    <div class="form-header">
+        <div class="form-icon">🧠</div>
+        <h1 class="form-title">Parkinson's Disease Detection</h1>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2rem;">
+            Enter voice biomarker parameters for neurological assessment
+        </p>
+    </div>
+
+    <form id="parkinsonsForm" onsubmit="event.preventDefault(); predictDisease('parkinsons');">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" for="fo">MDVP:Fo(Hz) - Average vocal fundamental frequency</label>
+                <input type="number" id="fo" name="fo" class="form-input" required step="0.001" placeholder="e.g., 119.992">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="fhi">MDVP:Fhi(Hz) - Maximum vocal fundamental frequency</label>
+                <input type="number" id="fhi" name="fhi" class="form-input" required step="0.001" placeholder="e.g., 157.302">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="flo">MDVP:Flo(Hz) - Minimum vocal fundamental frequency</label>
+                <input type="number" id="flo" name="flo" class="form-input" required step="0.001" placeholder="e.g., 74.997">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="jitter_percent">MDVP:Jitter(%) - Frequency variation</label>
+                <input type="number" id="jitter_percent" name="jitter_percent" class="form-input" required step="0.00001" placeholder="e.g., 0.00784">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="jitter_abs">MDVP:Jitter(Abs) - Absolute jitter</label>
+                <input type="number" id="jitter_abs" name="jitter_abs" class="form-input" required step="0.000001" placeholder="e.g., 0.00007">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="rap">MDVP:RAP - Relative amplitude perturbation</label>
+                <input type="number" id="rap" name="rap" class="form-input" required step="0.00001" placeholder="e.g., 0.00370">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="ppq">MDVP:PPQ - Period perturbation quotient</label>
+                <input type="number" id="ppq" name="ppq" class="form-input" required step="0.00001" placeholder="e.g., 0.00554">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="ddp">Jitter:DDP - Average absolute difference</label>
+                <input type="number" id="ddp" name="ddp" class="form-input" required step="0.00001" placeholder="e.g., 0.01109">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="shimmer">MDVP:Shimmer - Amplitude variation</label>
+                <input type="number" id="shimmer" name="shimmer" class="form-input" required step="0.00001" placeholder="e.g., 0.04374">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="shimmer_db">MDVP:Shimmer(dB) - Shimmer in decibels</label>
+                <input type="number" id="shimmer_db" name="shimmer_db" class="form-input" required step="0.001" placeholder="e.g., 0.426">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="apq3">Shimmer:APQ3 - Amplitude perturbation quotient</label>
+                <input type="number" id="apq3" name="apq3" class="form-input" required step="0.00001" placeholder="e.g., 0.02182">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="apq5">Shimmer:APQ5 - 5-point amplitude perturbation</label>
+                <input type="number" id="apq5" name="apq5" class="form-input" required step="0.00001" placeholder="e.g., 0.03130">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="apq">MDVP:APQ - Amplitude perturbation quotient</label>
+                <input type="number" id="apq" name="apq" class="form-input" required step="0.00001" placeholder="e.g., 0.02971">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="dda">Shimmer:DDA - Average absolute difference</label>
+                <input type="number" id="dda" name="dda" class="form-input" required step="0.00001" placeholder="e.g., 0.06545">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="nhr">NHR - Noise-to-harmonics ratio</label>
+                <input type="number" id="nhr" name="nhr" class="form-input" required step="0.00001" placeholder="e.g., 0.02211">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="hnr">HNR - Harmonics-to-noise ratio</label>
+                <input type="number" id="hnr" name="hnr" class="form-input" required step="0.001" placeholder="e.g., 21.033">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="rpde">RPDE - Recurrence period density entropy</label>
+                <input type="number" id="rpde" name="rpde" class="form-input" required step="0.000001" placeholder="e.g., 0.414783">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="dfa">DFA - Detrended fluctuation analysis</label>
+                <input type="number" id="dfa" name="dfa" class="form-input" required step="0.000001" placeholder="e.g., 0.815285">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="spread1">Spread1 - Nonlinear dynamical complexity</label>
+                <input type="number" id="spread1" name="spread1" class="form-input" required step="0.000001" placeholder="e.g., -4.813031">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="spread2">Spread2 - Nonlinear dynamical complexity</label>
+                <input type="number" id="spread2" name="spread2" class="form-input" required step="0.000001" placeholder="e.g., 0.266482">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="d2">D2 - Correlation dimension</label>
+                <input type="number" id="d2" name="d2" class="form-input" required step="0.000001" placeholder="e.g., 2.301442">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="ppe">PPE - Pitch period entropy</label>
+                <input type="number" id="ppe" name="ppe" class="form-input" required step="0.000001" placeholder="e.g., 0.284654">
+            </div>
+        </div>
+
+        <button type="submit" class="predict-btn">Analyze Voice Patterns</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<div style="margin-top: 3rem; text-align: center;">
+    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; backdrop-filter: blur(20px);">
+        <h3 style="color: #feca57; margin-bottom: 1rem;">Voice Biomarkers for Parkinson's Detection</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🎵 Frequency Analysis</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Fundamental frequency variations and jitter measurements</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">📊 Amplitude Measures</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Shimmer and amplitude perturbation analysis</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🔊 Noise Ratios</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Harmonics-to-noise and nonlinear dynamics</p>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,193,7,0.1); border-radius: 15px; border: 1px solid rgba(255,193,7,0.3);">
+            <p style="color: rgba(255,255,255,0.9); font-size: 0.95rem;">
+                <strong>💡 Note:</strong> These parameters are typically obtained from voice analysis software. 
+                Consult with a healthcare professional for proper voice recording and analysis procedures.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

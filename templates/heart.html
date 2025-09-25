@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Prediction - AI Health Care{% endblock %}
+
+{% block content %}
+<a href="/" class="back-btn">← Back to Home</a>
+
+<div class="form-container">
+    <div class="form-header">
+        <div class="form-icon">❤️</div>
+        <h1 class="form-title">Heart Disease Prediction</h1>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2rem;">
+            Enter your cardiovascular health parameters for AI-powered risk assessment
+        </p>
+    </div>
+
+    <form id="heartForm" onsubmit="event.preventDefault(); predictDisease('heart');">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" for="age">Age (years)</label>
+                <input type="number" id="age" name="age" class="form-input" required min="1" max="120" placeholder="e.g., 45">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="sex">Sex</label>
+                <select id="sex" name="sex" class="form-select" required>
+                    <option value="">👤 Select Gender</option>
+                    <option value="1">👨 Male</option>
+                    <option value="0">👩 Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="cp">Chest Pain Type</label>
+                <select id="cp" name="cp" class="form-select" required>
+                    <option value="">💔 Select Type</option>
+                    <option value="0">🔴 Typical Angina</option>
+                    <option value="1">🟡 Atypical Angina</option>
+                    <option value="2">🟠 Non-Anginal Pain</option>
+                    <option value="3">🟢 Asymptomatic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="trestbps">Resting Blood Pressure (mmHg)</label>
+                <input type="number" id="trestbps" name="trestbps" class="form-input" required min="80" max="250" placeholder="e.g., 120">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="chol">Serum Cholesterol (mg/dl)</label>
+                <input type="number" id="chol" name="chol" class="form-input" required min="100" max="600" placeholder="e.g., 200">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                <select id="fbs" name="fbs" class="form-select" required>
+                    <option value="">🩸 Select Option</option>
+                    <option value="1">✅ Yes - Above 120 mg/dl</option>
+                    <option value="0">❌ No - 120 mg/dl or below</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="restecg">Resting ECG Results</label>
+                <select id="restecg" name="restecg" class="form-select" required>
+                    <option value="">📊 Select Result</option>
+                    <option value="0">✅ Normal</option>
+                    <option value="1">⚠️ ST-T Wave Abnormality</option>
+                    <option value="2">🔴 Left Ventricular Hypertrophy</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="thalach">Maximum Heart Rate Achieved</label>
+                <input type="number" id="thalach" name="thalach" class="form-input" required min="60" max="220" placeholder="e.g., 150">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="exang">Exercise Induced Angina</label>
+                <select id="exang" name="exang" class="form-select" required>
+                    <option value="">🏃 Select Option</option>
+                    <option value="1">✅ Yes</option>
+                    <option value="0">❌ No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="oldpeak">ST Depression (Exercise vs Rest)</label>
+                <input type="number" id="oldpeak" name="oldpeak" class="form-input" required min="0" max="10" step="0.1" placeholder="e.g., 1.0">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="slope">ST Segment Slope</label>
+                <select id="slope" name="slope" class="form-select" required>
+                    <option value="">📈 Select Slope</option>
+                    <option value="0">📈 Upsloping</option>
+                    <option value="1">➡️ Flat</option>
+                    <option value="2">📉 Downsloping</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="ca">Number of Major Vessels (0-3)</label>
+                <select id="ca" name="ca" class="form-select" required>
+                    <option value="">🫀 Select Count</option>
+                    <option value="0">0️⃣ 0 vessels</option>
+                    <option value="1">1️⃣ 1 vessel</option>
+                    <option value="2">2️⃣ 2 vessels</option>
+                    <option value="3">3️⃣ 3 vessels</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="thal">Thalassemia</label>
+                <select id="thal" name="thal" class="form-select" required>
+                    <option value="">🧬 Select Type</option>
+                    <option value="1">✅ Normal</option>
+                    <option value="2">🔴 Fixed Defect</option>
+                    <option value="3">🔄 Reversible Defect</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="predict-btn">Get Heart Disease Prediction</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<div style="margin-top: 3rem; text-align: center;">
+    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; backdrop-filter: blur(20px);">
+        <h3 style="color: #feca57; margin-bottom: 1rem;">Understanding Heart Disease Risk Factors</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🩺 Clinical Parameters</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Blood pressure, cholesterol, and ECG results</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">💓 Heart Function</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Maximum heart rate and exercise tolerance</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 0.5rem;">🔬 Advanced Tests</h4>
+                <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Stress tests and vessel imaging results</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
